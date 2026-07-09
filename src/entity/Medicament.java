@@ -25,22 +25,35 @@ public class Medicament {
         this.type           = type;
     }
 
-    // ── Getters ──────────────────────────────────────────────
-    public int getId()                  { return id; }
-    public String getCode()             { return code; }
-    public String getNom()              { return nom; }
-    public double getPrixUnitaire()     { return prixUnitaire; }
-    public int getQuantiteStock()       { return quantiteStock; }
-    public LocalDate getDateExpiration(){ return dateExpiration; }
-    public TypeMedicament getType()     { return type; }
+    
+    public int getId()                  
+      { return id; }
+    public String getCode()             
+      { return code; }
+    public String getNom()              
+      { return nom; }
+    public double getPrixUnitaire()     
+      { return prixUnitaire; }
+    public int getQuantiteStock()       
+      { return quantiteStock; }
+    public LocalDate getDateExpiration()
+      { return dateExpiration; }
+    public TypeMedicament getType()     
+      { return type; }
 
-    // ── Setters ──────────────────────────────────────────────
-    public void setCode(String code)                   { this.code = code; }
-    public void setNom(String nom)                     { this.nom = nom; }
-    public void setPrixUnitaire(double prix)           { this.prixUnitaire = prix; }
-    public void setQuantiteStock(int qte)              { this.quantiteStock = qte; }
-    public void setDateExpiration(LocalDate date)      { this.dateExpiration = date; }
-    public void setType(TypeMedicament type)           { this.type = type; }
+    
+    public void setCode(String code)                  
+      { this.code = code; }
+    public void setNom(String nom)                    
+      { this.nom = nom; }
+    public void setPrixUnitaire(double prix)           
+      { this.prixUnitaire = prix; }
+    public void setQuantiteStock(int qte)              
+      { this.quantiteStock = qte; }
+    public void setDateExpiration(LocalDate date)      
+      { this.dateExpiration = date; }
+    public void setType(TypeMedicament type)           
+      { this.type = type; }
 
     @Override
     public String toString() {

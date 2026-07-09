@@ -11,39 +11,34 @@ import services.VenteService;
 
 public final class AdminView {
 
-    // Constructeur privé — classe non instanciable
+    
     private AdminView() {}
 
-    // ════════════════════════════════════════════════════════
-    //  MENU PRINCIPAL
-    // ════════════════════════════════════════════════════════
+   
     public static int menu() {
-        System.out.println("\n╔══════════════════════════════════╗");
-        System.out.println("║       ⚕  MEDISTOCK ⚕            ║");
-        System.out.println("║   Gestion de Pharmacie           ║");
-        System.out.println("╠══════════════════════════════════╣");
-        System.out.println("║  1. Ajouter un médicament        ║");
-        System.out.println("║  2. Lister les médicaments       ║");
-        System.out.println("║  3. Enregistrer une vente        ║");
-        System.out.println("║  4. Lister les ventes            ║");
-        System.out.println("║  5. Médicaments stock faible     ║");
-        System.out.println("║  6. Quitter                      ║");
-        System.out.println("╚══════════════════════════════════╝");
+        
+        System.out.println("       ⚕  MEDISTOCK ⚕            ");
+        System.out.println("  Gestion de Pharmacie           ");
+        System.out.println("  1. Ajouter un médicament        ");
+        System.out.println(" 2. Lister les médicaments        ");
+        System.out.println("  3. Enregistrer une vente        ");
+        System.out.println("  4. Lister les ventes            ");
+        System.out.println("  5. Médicaments stock faible     ");
+        System.out.println("  6. Quitter                      ");
+        
         return Integer.parseInt(
             System.console().readLine("Entrez votre choix : ")
         );
     }
 
-    // ════════════════════════════════════════════════════════
-    //  SAISIE D'UN MÉDICAMENT
-    // ════════════════════════════════════════════════════════
+    
     public static Medicament saisieMedicament() {
         System.out.println("\n── Ajouter un Médicament ──");
 
         String code = System.console().readLine("Code (ex: PARA500) : ");
         String nom  = System.console().readLine("Nom (ex: Paracétamol 500mg) : ");
 
-        double prix = Double.parseDouble(
+         prix = Double.parseDouble(
             System.console().readLine("Prix unitaire (CFA) : ")
         );
         int qte = Integer.parseInt(
@@ -60,9 +55,7 @@ public final class AdminView {
         return new Medicament(code, nom, prix, qte, dateExp, type);
     }
 
-    // ════════════════════════════════════════════════════════
-    //  SÉLECTIONNER UN TYPE DE MÉDICAMENT
-    // ════════════════════════════════════════════════════════
+    
     public static TypeMedicament selectTypeMedicament() {
         System.out.println("\nSélectionnez un type de médicament :");
         var types = TypeMedicament.getAllTypes();
@@ -75,9 +68,7 @@ public final class AdminView {
         return types[index];
     }
 
-    // ════════════════════════════════════════════════════════
-    //  AFFICHER LES MÉDICAMENTS
-    // ════════════════════════════════════════════════════════
+    
     public static void afficherMedicaments(ArrayList<Medicament> medicaments) {
         System.out.println("\n── Liste des Médicaments ──");
         if (medicaments.isEmpty()) {
@@ -99,10 +90,10 @@ public final class AdminView {
                     m.getDateExpiration(),
                     m.getType().name())
                 );
-                // Alerte stock faible
+                
                 if (m.getQuantiteStock() <= 10) {
                     System.out.println(
-                        "   ⚠ STOCK FAIBLE : " + m.getNom()
+                        "    STOCK FAIBLE : " + m.getNom()
                         + " (" + m.getQuantiteStock() + " restant(s))"
                     );
                 }
@@ -110,13 +101,11 @@ public final class AdminView {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    //  SAISIE D'UNE VENTE
-    // ════════════════════════════════════════════════════════
+    
     public static String[] saisieVente() {
         System.out.println("\n── Enregistrer une Vente ──");
 
-        // Afficher les médicaments disponibles
+        
         var medicaments = MedicamentService.getAllMedicaments();
         if (medicaments.isEmpty()) {
             System.out.println(
@@ -134,9 +123,7 @@ public final class AdminView {
         return new String[]{code, qte};
     }
 
-    // ════════════════════════════════════════════════════════
-    //  AFFICHER LES VENTES
-    // ════════════════════════════════════════════════════════
+    
     public static void afficherVentes(ArrayList<Vente> ventes) {
         System.out.println("\n── Liste des Ventes ──");
         if (ventes.isEmpty()) {
@@ -166,18 +153,14 @@ public final class AdminView {
         }
     }
 
-    // ════════════════════════════════════════════════════════
-    //  FILTRE DES VENTES PAR CODE MÉDICAMENT
-    // ════════════════════════════════════════════════════════
+    
     public static String saisieFiltre() {
         return System.console().readLine(
             "Code médicament à filtrer (laisser vide pour tout voir) : "
         );
     }
 
-    // ════════════════════════════════════════════════════════
-    //  AFFICHER STOCK FAIBLE
-    // ════════════════════════════════════════════════════════
+    
     public static void afficherStockFaible(ArrayList<Medicament> medicaments) {
         System.out.println("\n── ⚠ Médicaments en Stock Faible (≤ 10) ──");
         if (medicaments.isEmpty()) {

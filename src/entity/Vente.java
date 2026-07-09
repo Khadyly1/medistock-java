@@ -22,13 +22,19 @@ public class Vente {
         this.dateHeure      = LocalDateTime.now();
     }
 
-    // ── Getters ──────────────────────────────────────────────
-    public int getId()                   { return id; }
-    public String getCode()              { return code; }
-    public Medicament getMedicament()    { return medicament; }
-    public int getQuantiteVendue()       { return quantiteVendue; }
-    public double getMontantTotal()      { return montantTotal; }
-    public LocalDateTime getDateHeure()  { return dateHeure; }
+   
+    public int getId()                  
+     { return id; }
+    public String getCode()             
+     { return code; }
+    public Medicament getMedicament()   
+     { return medicament; }
+    public int getQuantiteVendue()     
+     { return quantiteVendue; }
+    public double getMontantTotal()     
+     { return montantTotal; }
+    public LocalDateTime getDateHeure() 
+     { return dateHeure; }
 
     @Override
     public String toString() {
